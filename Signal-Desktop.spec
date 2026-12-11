@@ -16,7 +16,7 @@
 %global desktop_id org.signal.Signal
 
 Name:       Signal-Desktop
-Version:    8.37.0
+Version:    8.38.0
 Release:    1%{?dist}
 Summary:    Private messaging from your desktop
 License:    AGPLv3
@@ -121,6 +121,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{desktop_id}.
 %{_libdir}/%{name}
 
 %changelog
+* Fri Dec 11 2026 Simone Caronni <negativo17@gmail.com> - 8.38.0-1
+- Update to 8.38.0.
+
 * Thu Dec 03 2026 Simone Caronni <negativo17@gmail.com> - 8.37.0-1
 - Update to 8.37.0.
 
