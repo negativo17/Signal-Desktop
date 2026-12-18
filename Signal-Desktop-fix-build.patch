@@ -1,6 +1,6 @@
-diff -Naur Signal-Desktop-8.38.0.old/package.json Signal-Desktop-8.38.0/package.json
---- Signal-Desktop-8.38.0.old/package.json	2026-12-11 08:27:17.593541421 +0100
-+++ Signal-Desktop-8.38.0/package.json	2026-12-11 08:27:18.026892575 +0100
+diff -Naur Signal-Desktop-8.39.1.old/package.json Signal-Desktop-8.39.1/package.json
+--- Signal-Desktop-8.39.1.old/package.json	2026-12-18 07:23:36.493999946 +0100
++++ Signal-Desktop-8.39.1/package.json	2026-12-18 07:23:36.771736851 +0100
 @@ -108,7 +108,7 @@
      "build:styles:sass:prod": "pnpm run build:styles:sass --style=compressed",
      "build:styles:tailwind:prod": "pnpm run build:styles:tailwind --minify",
@@ -10,11 +10,11 @@ diff -Naur Signal-Desktop-8.38.0.old/package.json Signal-Desktop-8.38.0/package.
      "build:release:mas": "pnpm run build:release --mac mas --universal",
      "build:mas-dev": "bash ./scripts/build-mas-dev.sh",
      "build:release-win32-all": "pnpm run build:release --arm64 --x64",
-diff -Naur Signal-Desktop-8.38.0.old/scripts/utils/getBuildCreationTimestamp.mjs Signal-Desktop-8.38.0/scripts/utils/getBuildCreationTimestamp.mjs
---- Signal-Desktop-8.38.0.old/scripts/utils/getBuildCreationTimestamp.mjs	2026-12-11 08:27:17.605043648 +0100
-+++ Signal-Desktop-8.38.0/scripts/utils/getBuildCreationTimestamp.mjs	2026-12-11 08:27:18.027087832 +0100
-@@ -10,7 +10,7 @@
- export function getBuildCreationTimestamp() {
+diff -Naur Signal-Desktop-8.39.1.old/scripts/utils/getBuildCreationTimestamp.mts Signal-Desktop-8.39.1/scripts/utils/getBuildCreationTimestamp.mts
+--- Signal-Desktop-8.39.1.old/scripts/utils/getBuildCreationTimestamp.mts	2026-12-18 07:23:36.604553184 +0100
++++ Signal-Desktop-8.39.1/scripts/utils/getBuildCreationTimestamp.mts	2026-12-18 07:25:04.354543182 +0100
+@@ -6,7 +6,7 @@
+ export function getBuildCreationTimestamp(): number {
    const unixTimestamp = parseInt(
      process.env.SOURCE_DATE_EPOCH ||
 -      execSync('git show -s --format=%ct').toString('utf8'),
