@@ -17,7 +17,7 @@
 
 Name:       Signal-Desktop
 Version:    8.39.1
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Private messaging from your desktop
 License:    AGPLv3
 URL:        https://signal.org/
@@ -36,7 +36,6 @@ BuildRequires:  git-lfs
 BuildRequires:  libappstream-glib
 BuildRequires:  libxcrypt-compat
 BuildRequires:  lzo
-BuildRequires:  npm
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(pangocairo)
 BuildRequires:  pkgconfig(pixman-1)
@@ -45,7 +44,13 @@ BuildRequires:  python3
 
 # Explicitly require nodejs-full-i18n to avoid segfault:
 # https://github.com/nodejs/node/issues/51752
+%if 0%{?rhel} == 9
 BuildRequires:  nodejs-full-i18n
+BuildRequires:  npm
+%else
+BuildRequires:  nodejs24-full-i18n
+BuildRequires:  nodejs24-npm
+%endif
 
 Requires:   libappindicator-gtk3
 Requires:   libnotify
@@ -66,6 +71,14 @@ iOS.
 
 %build
 export PATH=$HOME/.local/bin/:$PATH
+
+%if 0%{?rhel} != 9
+# The nodejs24 packages only ship versioned binaries:
+mkdir -p ~/.local/bin
+ln -sf %{_bindir}/node-24 ~/.local/bin/node
+ln -sf %{_bindir}/npm-24 ~/.local/bin/npm
+ln -sf %{_bindir}/npx-24 ~/.local/bin/npx
+%endif
 #export pnpm_config_node_version=$(node -p 'require("./package.json").engines.node')
 
 # npm refuses to run in a directory whose package.json requires pnpm:
@@ -121,6 +134,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{desktop_id}.
 %{_libdir}/%{name}
 
 %changelog
+* Fri Dec 18 2026 Simone Caronni <negativo17@gmail.com> - 8.39.1-2
+- Use the nodejs24 packages everywhere except on EL 9 (module).
+
 * Fri Dec 18 2026 Simone Caronni <negativo17@gmail.com> - 8.39.1-1
 - Update to 8.39.1.
 
