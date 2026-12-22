@@ -16,8 +16,8 @@
 %global desktop_id org.signal.Signal
 
 Name:       Signal-Desktop
-Version:    8.39.1
-Release:    2%{?dist}
+Version:    8.39.3
+Release:    1%{?dist}
 Summary:    Private messaging from your desktop
 License:    AGPLv3
 URL:        https://signal.org/
@@ -134,6 +134,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{desktop_id}.
 %{_libdir}/%{name}
 
 %changelog
+* Tue Dec 22 2026 Simone Caronni <negativo17@gmail.com> - 8.39.3-1
+- Update to 8.39.3.
+
 * Fri Dec 18 2026 Simone Caronni <negativo17@gmail.com> - 8.39.1-2
 - Use the nodejs24 packages everywhere except on EL 9 (module).
 
